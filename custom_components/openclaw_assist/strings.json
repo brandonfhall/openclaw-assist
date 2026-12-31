@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Create a pairing code on the OpenClaw Gateway with `openclaw gateway call openclaw-assist.pair --json`. A code works once, for 10 minutes.",
+        "data": {
+          "url": "OpenClaw address",
+          "code": "Pairing code"
+        },
+        "data_description": {
+          "url": "The address of the OpenClaw Gateway, such as https://openclaw.example.com. Use HTTPS unless the network is trusted.",
+          "code": "Not the Gateway token."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Pair with OpenClaw again",
+        "description": "OpenClaw at {url} no longer accepts this connection. Create a new pairing code on the Gateway and enter it here.",
+        "data": {
+          "code": "Pairing code"
+        }
+      }
+    },
+    "error": {
+      "agent_not_configured": "The plugin's agent doesn't exist in OpenClaw. Check the plugin's agentId setting.",
+      "cannot_connect": "Can't reach the OpenClaw Assist plugin at this address.",
+      "invalid_code": "This code is wrong, already used or expired.",
+      "invalid_url": "Enter an address that starts with http:// or https://.",
+      "too_many_attempts": "Too many wrong codes. Wait a minute and try again.",
+      "unknown": "OpenClaw returned an unexpected error. Check its log.",
+      "unsupported_version": "The OpenClaw plugin and this integration don't match. Update both."
+    },
+    "abort": {
+      "already_configured": "This OpenClaw address is already set up.",
+      "reauth_successful": "Paired with OpenClaw again."
+    }
+  }
+}

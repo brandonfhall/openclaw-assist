@@ -1,0 +1,14 @@
+{
+  "domain": "openclaw_assist",
+  "name": "OpenClaw Assist",
+  "after_dependencies": ["assist_satellite"],
+  "codeowners": ["@brandonfhall"],
+  "config_flow": true,
+  "dependencies": ["conversation"],
+  "documentation": "https://github.com/brandonfhall/openclaw-assist",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/brandonfhall/openclaw-assist/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
