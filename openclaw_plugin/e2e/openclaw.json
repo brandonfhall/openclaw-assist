@@ -1,0 +1,64 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "auth": {
+      "mode": "token",
+      "token": "test-owner-token"
+    }
+  },
+  "models": {
+    "mode": "replace",
+    "providers": {
+      "fake": {
+        "baseUrl": "http://model:8080/v1",
+        "apiKey": "none",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "fake",
+            "name": "Fake",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 64000,
+            "maxTokens": 1000
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "ownership": "explicit",
+    "defaults": {
+      "model": {
+        "primary": "fake/fake"
+      },
+      "skipBootstrap": true,
+      "systemAgent": {
+        "agentId": "main"
+      }
+    },
+    "entries": {
+      "main": {
+        "workspace": "/home/node/.openclaw/workspace-main"
+      },
+      "voice": {
+        "workspace": "/home/node/.openclaw/workspace-voice",
+        "tools": {
+          "allow": [
+            "memory_search",
+            "memory_get"
+          ]
+        },
+        "memory": {
+          "search": {
+            "extraPaths": [
+              "/home/node/.openclaw/workspace-main/memory"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

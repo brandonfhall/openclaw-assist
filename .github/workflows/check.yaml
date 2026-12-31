@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 9 * * 1"
 
 permissions:
   contents: read
@@ -17,6 +19,25 @@ jobs:
         with:
           persist-credentials: false
       - name: Lint shell
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh openclaw_plugin/e2e/*.sh
       - name: Look for private addresses
         run: ./scripts/check-private.sh
+
+  openclaw-plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Unit tests
+        run: npm test
+        working-directory: openclaw_plugin
+      - name: End-to-end test
+        # PRs use the oldest supported OpenClaw, the weekly run uses the newest.
+        run: ./openclaw_plugin/e2e/run.sh
+        env:
+          OPENCLAW_VERSION: ${{ github.event_name == 'schedule' && 'latest' || '2026.12.21' }}

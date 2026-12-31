@@ -1,0 +1,26 @@
+{
+  "id": "openclaw-assist",
+  "name": "OpenClaw Assist",
+  "description": "Lets a Home Assistant voice assistant talk to one OpenClaw agent",
+  "categories": ["other"],
+  "activation": { "onStartup": true },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["agentId"],
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The agent that answers. Requests can't choose another one."
+      },
+      "timeoutSeconds": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 900,
+        "default": 300,
+        "description": "How long one answer may take."
+      }
+    }
+  }
+}

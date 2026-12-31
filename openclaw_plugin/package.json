@@ -1,0 +1,17 @@
+{
+  "name": "openclaw-assist",
+  "version": "0.1.0",
+  "description": "Lets a Home Assistant voice assistant talk to one OpenClaw agent",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "files": ["index.js", "src/", "openclaw.plugin.json", "README.md", "CHANGELOG.md"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=24" },
+  "peerDependencies": { "openclaw": ">=2026.12.21" },
+  "peerDependenciesMeta": { "openclaw": { "optional": true } },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": { "pluginApi": ">=2026.12.21", "minGatewayVersion": "2026.12.21" }
+  }
+}
