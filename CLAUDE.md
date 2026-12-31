@@ -1,0 +1,28 @@
+# Claude — openclaw-assist
+
+A bridge between Home Assistant voice assistants and one OpenClaw agent: an OpenClaw
+plugin in `openclaw_plugin/` and a Home Assistant integration in `custom_components/`.
+HACS installs the integration from this repo and manages only one integration per repo.
+
+## Rules
+
+- **Public repo.** No secrets, internal hostnames, IP addresses or household names, in
+  code, tests, logs, issues or commit messages. Use `example.com` and `192.0.2.x`.
+- **Never use the gateway token.** The plugin issues its own token, stores only its hash,
+  and can revoke it.
+- **The agent is fixed in the plugin's config.** A request can't choose another one.
+- **Keep the plugin thin.** OpenClaw's plugin APIs are experimental, so use only
+  documented ones, and none that are marked deprecated.
+- **Out of scope:** speech engines, device control and dashboards.
+- Code copied from another project keeps its copyright notice.
+- Third-party actions are pinned to a commit SHA with the release in a comment;
+  GitHub's own `actions/*` stay on major tags.
+- **No scar tissue** in docs or comments: say how things work and why, not what changed.
+
+## Validate
+
+```sh
+./scripts/check-private.sh
+```
+
+Fails if a tracked file contains a private IP address. CI runs it with `shellcheck`.
