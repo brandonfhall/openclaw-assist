@@ -8,7 +8,7 @@
           "code": "Pairing code"
         },
         "data_description": {
-          "url": "The address of the OpenClaw Gateway, such as https://openclaw.example.com. Use HTTPS unless the network is trusted.",
+          "url": "The full address of the OpenClaw Gateway, including the port if it needs one. Use HTTPS unless the network is trusted.",
           "code": "Not the Gateway token."
         }
       },
