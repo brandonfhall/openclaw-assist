@@ -14,7 +14,7 @@ HACS installs the integration from this repo and manages only one integration pe
 - **Keep the plugin thin.** OpenClaw's plugin APIs are experimental, so use only
   documented ones, and none that are marked deprecated.
 - **Out of scope:** speech engines, device control and dashboards.
-- Code copied from another project keeps its copyright notice.
+- **Write our own code.** Don't copy it from other projects.
 - Third-party actions are pinned to a commit SHA with the release in a comment;
   GitHub's own `actions/*` stay on major tags.
 - **No scar tissue** in docs or comments: say how things work and why, not what changed.
@@ -22,7 +22,11 @@ HACS installs the integration from this repo and manages only one integration pe
 ## Validate
 
 ```sh
-./scripts/check-private.sh
+./scripts/check-private.sh              # no private IP addresses in tracked files
+cd openclaw_plugin && npm test          # unit tests, no dependencies
+./openclaw_plugin/e2e/run.sh            # real OpenClaw in Docker with a fake model
 ```
 
-Fails if a tracked file contains a private IP address. CI runs it with `shellcheck`.
+The end-to-end test runs on a Docker network with no way out and removes its containers.
+Set `OPENCLAW_VERSION` to test another release. CI runs everything on each PR, and the
+end-to-end test weekly against the newest OpenClaw.
