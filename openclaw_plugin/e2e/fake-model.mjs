@@ -27,10 +27,12 @@ createServer(async (request, response) => {
     send({ role: "assistant", tool_calls: [{ index: 0, id: "call_1", type: "function", function: { name: tool[1], arguments: tool[2] } }] });
     send({}, "tool_calls");
   } else {
-    const answer = ranTool ? `Tool said: ${textOf(last.content)}` : "The answer is forty two.";
+    // A slow answer lasts a minute, so a test that stops it can't lose the race.
+    const slow = question.includes("SLOW");
+    const answer = slow ? "Still thinking. ".repeat(30) : ranTool ? `Tool said: ${textOf(last.content)}` : "The answer is forty two.";
     for (const word of answer.split(/(?<= )/)) {
       send({ role: "assistant", content: word });
-      await sleep(question.includes("SLOW") ? 1000 : 20);
+      await sleep(slow ? 1000 : 20);
     }
     send({}, "stop");
   }
