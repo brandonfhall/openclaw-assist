@@ -4,6 +4,9 @@ A bridge between Home Assistant voice assistants and one OpenClaw agent: an Open
 plugin in `openclaw_plugin/` and a Home Assistant integration in `custom_components/`.
 HACS installs the integration from this repo and manages only one integration per repo.
 
+- **User docs:** [README.md](README.md), [openclaw_plugin/README.md](openclaw_plugin/README.md)
+- **How it works:** [ARCHITECTURE.md](ARCHITECTURE.md)
+
 ## Rules
 
 - **Public repo.** No secrets, internal hostnames, IP addresses or household names, in
@@ -18,6 +21,14 @@ HACS installs the integration from this repo and manages only one integration pe
 - Third-party actions are pinned to a commit SHA with the release in a comment;
   GitHub's own `actions/*` stay on major tags.
 - **No scar tissue** in docs or comments: say how things work and why, not what changed.
+
+## Keep docs in sync
+
+| Changed | Update |
+|---|---|
+| Setting, command or HTTP API | `openclaw_plugin/README.md` |
+| Flow, module or design choice | `ARCHITECTURE.md`, diagrams included |
+| Anything a user would notice | `version` in `openclaw_plugin/package.json` and `openclaw_plugin/CHANGELOG.md` |
 
 ## Validate
 
