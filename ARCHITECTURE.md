@@ -1,8 +1,28 @@
 # Architecture
 
-How the OpenClaw plugin works. The Home Assistant integration is its only intended caller.
+How a spoken question travels from Home Assistant to an OpenClaw agent and back.
 
-## Path of a question
+## In Home Assistant
+
+```mermaid
+flowchart TD
+  Q["Question from the voice pipeline"] --> ROOM["conversation.py:<br/>look up the device's room"]
+  ROOM --> READ["api.py: ask the plugin,<br/>read the answer in the background"]
+  READ --> WAIT{"New text within<br/>6 seconds?"}
+  WAIT -->|"yes"| SAY["Speak it"]
+  SAY -->|"more to come"| WAIT
+  SAY -->|"finished"| END["Done"]
+  WAIT -->|"no"| LATER["Say 'I'll get back to you'<br/>and end the pipeline"]
+  LATER --> REST["Wait for the rest<br/>of the answer"]
+  REST --> IDLE{"Device idle?"}
+  IDLE -->|"no: look again<br/>each second"| IDLE
+  IDLE -->|"yes"| ANN["Announce it"]
+```
+
+Typed questions, and devices that can't play announcements, wait for the whole answer. An
+answer that can't be announced within 5 minutes is dropped and logged.
+
+## In the OpenClaw plugin
 
 ```mermaid
 sequenceDiagram
@@ -59,6 +79,10 @@ minute, pairing is refused until the minute has passed.
 
 | File | Does |
 |---|---|
+| `custom_components/openclaw_assist/api.py` | Calls the plugin's HTTP API |
+| `custom_components/openclaw_assist/config_flow.py` | Setup screen, and pairing again after a revoke |
+| `custom_components/openclaw_assist/conversation.py` | The conversation agent and late announcements |
+| `custom_components/openclaw_assist/__init__.py` | Connects at startup, revokes the token on removal |
 | `openclaw_plugin/openclaw.plugin.json` | Plugin id and settings schema |
 | `openclaw_plugin/index.js` | Registers the HTTP route and the `pair`, `list` and `revoke` admin methods |
 | `openclaw_plugin/src/http.js` | Checks requests, streams answers, turns errors into codes |
@@ -66,11 +90,13 @@ minute, pairing is refused until the minute has passed.
 | `openclaw_plugin/src/agent.js` | Runs the turn and turns message snapshots into new words |
 | `openclaw_plugin/test/` | Unit tests |
 | `openclaw_plugin/e2e/` | Real OpenClaw in Docker with a scripted model |
+| `e2e/` | Real Home Assistant and real OpenClaw together, with a pretend voice device |
 
 ## What it stores
 
 | What | Where |
 |---|---|
+| Address, token and client ID | Home Assistant's config entry, so also its backups |
 | Per client: token hash, ID, label, creation time | OpenClaw's plugin state |
 | Conversations | OpenClaw's normal sessions, under `agent:<agentId>:openclaw-assist:<hash>` |
 
@@ -85,5 +111,7 @@ conversations.
 | Agent fixed in the config | A leaked token reaches that one agent only |
 | Admin methods instead of a command | OpenClaw doesn't support other processes writing to its state while the Gateway runs |
 | One open connection per question, no job queue | The caller can wait as long as it wants, and closing the connection stops the turn |
+| An announcement waits until the device is idle | Home Assistant cuts off whatever the device is doing to play one |
+| Redirects are refused | Following one could send the token to another host |
 | One question at a time per conversation | Two turns writing to one session would mix their history. The second gets `conversation_busy` |
 | Plain JavaScript, no dependencies | Nothing to build, and nothing else to update |

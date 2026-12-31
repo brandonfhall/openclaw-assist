@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Lint shell
-        run: shellcheck scripts/*.sh openclaw_plugin/e2e/*.sh
+        run: shellcheck scripts/*.sh openclaw_plugin/e2e/*.sh e2e/*.sh
       - name: Look for private addresses
         run: ./scripts/check-private.sh
 
@@ -41,3 +41,23 @@ jobs:
         run: ./openclaw_plugin/e2e/run.sh
         env:
           OPENCLAW_VERSION: ${{ github.event_name == 'schedule' && 'latest' || '2026.12.21' }}
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Home Assistant's own checks
+        uses: home-assistant/actions/hassfest@07f46fd2e19967768b5fd3000f91f857452b767c # 2026.11.0
+      - name: HACS checks
+        uses: hacs/action@d556e736723344f83838d08488c983a15381059a # 22.5.0
+        with:
+          category: integration
+      - name: Both halves together
+        # PRs use the oldest supported versions, the weekly run uses the newest.
+        run: ./e2e/run.sh
+        env:
+          OPENCLAW_VERSION: ${{ github.event_name == 'schedule' && 'latest' || '2026.12.21' }}
+          HA_VERSION: ${{ github.event_name == 'schedule' && 'stable' || '2026.12.4' }}

@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "files": ["index.js", "src/", "openclaw.plugin.json", "README.md", "CHANGELOG.md"],
+  "files": ["index.js", "src/", "openclaw.plugin.json", "README.md"],
   "scripts": { "test": "node --test test/*.test.js" },
   "engines": { "node": ">=24" },
   "peerDependencies": { "openclaw": ">=2026.12.21" },

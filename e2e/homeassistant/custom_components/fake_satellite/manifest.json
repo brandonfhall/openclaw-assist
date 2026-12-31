@@ -1,0 +1,10 @@
+{
+  "domain": "fake_satellite",
+  "name": "Fake satellite",
+  "codeowners": [],
+  "dependencies": ["assist_satellite", "conversation"],
+  "documentation": "https://example.com",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.0.0"
+}

@@ -1,0 +1,6 @@
+api:
+config:
+conversation:
+fake_satellite:
+logger:
+  default: warning

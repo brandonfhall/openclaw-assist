@@ -29,7 +29,12 @@ createServer(async (request, response) => {
   } else {
     // A slow answer lasts a minute, so a test that stops it can't lose the race.
     const slow = question.includes("SLOW");
-    const answer = slow ? "Still thinking. ".repeat(30) : ranTool ? `Tool said: ${textOf(last.content)}` : "The answer is forty two.";
+    if (question.includes("PAUSE")) {
+      send({ role: "assistant", content: "Let me look. " });
+      await sleep(9000);
+    }
+    if (question.includes("LATE")) await sleep(9000);
+    const answer = question.includes("WHICH") ? "Which one?" : slow ? "Still thinking. ".repeat(30) : ranTool ? `Tool said: ${textOf(last.content)}` : "The answer is forty two.";
     for (const word of answer.split(/(?<= )/)) {
       send({ role: "assistant", content: word });
       await sleep(slow ? 1000 : 20);

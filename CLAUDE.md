@@ -28,16 +28,18 @@ HACS installs the integration from this repo and manages only one integration pe
 |---|---|
 | Setting, command or HTTP API | `openclaw_plugin/README.md` |
 | Flow, module or design choice | `ARCHITECTURE.md`, diagrams included |
-| Anything a user would notice | `version` in `openclaw_plugin/package.json` and `openclaw_plugin/CHANGELOG.md` |
+| Integration setup or behavior | `README.md`, and `translations/en.json` kept the same as `strings.json` |
+| Anything a user would notice | `CHANGELOG.md`, and `version` in both `openclaw_plugin/package.json` and `custom_components/openclaw_assist/manifest.json` |
 
 ## Validate
 
 ```sh
 ./scripts/check-private.sh              # no private IP addresses in tracked files
-cd openclaw_plugin && npm test          # unit tests, no dependencies
+(cd openclaw_plugin && npm test)         # unit tests, no dependencies
 ./openclaw_plugin/e2e/run.sh            # real OpenClaw in Docker with a fake model
+./e2e/run.sh                            # the same, driven by a real Home Assistant
 ```
 
-The end-to-end test runs on a Docker network with no way out and removes its containers.
-Set `OPENCLAW_VERSION` to test another release. CI runs everything on each PR, and the
-end-to-end test weekly against the newest OpenClaw.
+The end-to-end tests run on a Docker network with no way out and remove their containers.
+Set `OPENCLAW_VERSION` or `HA_VERSION` to test another release. CI runs everything on each
+PR, and weekly against the newest releases. It also runs hassfest and the HACS checks.
